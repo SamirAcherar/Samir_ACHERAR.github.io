@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samir Acherar – Academic Homepage</title>
+
+<style>
+/* ===== GLOBAL ===== */
+body{
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    margin:0;
+    background:#f4f6f9;
+    color:#1f2937;
+    line-height:1.6;
+}
+
+/* ===== HEADER ===== */
+.header{
+    background:linear-gradient(135deg, #003d73, #005fa3);
+    color:white;
+    padding:40px 20px;
+    text-align:center;
+}
+.header h1{
+    margin:0;
+    font-size:2.2em;
+    font-weight:700;
+}
+.header p{
+    margin:8px 0 0;
+    font-size:1.05em;
+    opacity:0.95;
+}
+
+/* ===== HERO ===== */
+.hero{
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    padding:40px 20px;
+    flex-wrap:wrap;
+    box-shadow:0 8px 25px rgba(0,0,0,0.05);
+    margin-bottom:20px;
+}
+
+.hero img{
+    transition:transform 0.3s ease;
+}
+.hero img:hover{
+    transform:scale(1.03);
+}
+
+/* ===== CONTACT ===== */
+.contact{
+    text-align:center;
+    padding:10px 20px 25px;
+    font-size:0.95em;
+    color:#374151;
+}
+.contact p{
+    margin:6px 0;
+}
+.contact a{
+    color:#005fa3;
+    text-decoration:none;
+    font-weight:500;
+}
+.contact a:hover{
+    text-decoration:underline;
+}
+
+/* ===== ACCORDIONS CONTAINER ===== */
+.accordion{
+    width:94%;
+    max-width:1200px;
+    margin:20px auto 60px;
+}
+
+/* ===== ACCORDION ITEM ===== */
+.accordion-item{
+    background:white;
+    border-radius:14px;
+    border:none;
+    overflow:hidden;
+    margin-bottom:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+.accordion-item:hover{
+    transform:translateY(-2px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* ===== ACCORDION HEADER ===== */
+.accordion-header{
+    background:#003d73;
+    color:white;
+    padding:18px 22px;
+    font-weight:600;
+    font-size:1.05em;
+    cursor:pointer;
+    text-align:left;
+    position:relative;
+}
+
+/* Chevron */
+.accordion-header::after{
+    content:"▾";
+    position:absolute;
+    right:20px;
+    font-size:1.2em;
+    transition:transform 0.3s ease;
+}
+
+/* Fait pivoter la flèche quand la section est ouverte */
+.accordion-item.active > .accordion-header::after {
+    transform: rotate(180deg);
+}
+
+/* ===== ACCORDION CONTENT ===== */
+.accordion-content{
+    display:none;
+    padding:25px 30px;
+    background:#ffffff;
+    animation:fadeIn 0.35s ease;
+}
+
+/* ===== SUB-ACCORDIONS ===== */
+.sub-header{
+    background:#eef3f8;
+    color:#003d73;
+    padding:12px 15px;
+    margin-top:14px;
+    cursor:pointer;
+    border-radius:8px;
+    font-weight:600;
+    border-left:4px solid #003d73;
+}
+.sub-content{
+    display:none;
+    padding:12px 20px;
+    background:#f8fafc;
+    border-radius:8px;
+    margin-top:6px;
+}
+
+/* ===== LISTS ===== */
+ul{
+    padding-left:20px;
+}
+li{
+    margin-bottom:6px;
+}
+
+/* ===== MARK / HIGHLIGHT ===== */
+mark{
+    background:#fff3b0;
+    padding:2px 6px;
+    border-radius:4px;
+}
+
+/* ===== LOGOS LINKS ===== */
+.accordion-content a img{
+    margin-right:18px;
+    margin-top:10px;
+    transition:transform 0.25s ease, opacity 0.25s ease;
+}
+.accordion-content a img:hover{
+    transform:scale(1.12);
+    opacity:0.85;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(-5px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.toc{
+    background:#dbe9f8;          /* fond visible */
+    border-radius:12px;
+    padding:18px 20px;
+    margin:20px auto 30px;
+    max-width:1200px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+.toc ul{
+    list-style:none;
+    padding:0;
+    margin:12px 0 0;
+    display:grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap:8px 10px;                /* colonnes resserrées */
+}
+
+.toc li{
+    background:white;
+    border-radius:8px;
+    padding:8px 6px;
+    text-align:center;
+    white-space:nowrap;          /* UNE SEULE LIGNE */
+    box-shadow:0 2px 6px rgba(0,0,0,0.06);
+}
+
+.toc a{
+    text-decoration:none;
+    color:#003d73;
+    font-size:0.88em;            /* texte compact */
+    font-weight:600;
+    display:block;
+}
+
+.toc a:hover{
+    background:#003d73;
+    color:white;
+    border-radius:6px;
+    transition:0.25s;
+}
+
+.pub-filters{
+    margin-bottom:15px;
+}
+.pub-filters button{
+    margin-right:6px;
+    padding:6px 12px;
+    border:none;
+    background:#003d73;
+    color:white;
+    cursor:pointer;
+}
+.pub-filters button:hover{
+    background:#002b55;
+}
+.publication{
+    margin-bottom:8px;
+}
+/* =========================================================
+   MASQUAGE DES ACCORDÉONS PAR DÉFAUT
+   ========================================================= */
+
+.accordion {
+    display: none;
+}
+
+.accordion.show {
+    display: block;
+}
+
+.accordion-item {
+    display: none;
+}
+
+.accordion-item.active {
+    display: block;
+}
+
+.accordion-item.active .accordion-content {
+    display: block;
+}
+
+/* MASQUER LES SOUS-ACCORDÉONS PAR DÉFAUT */
+.sub-sub-header,
+.sub-sub-content {
+    display: none;
+}
+
+.sub-sub-header.active,
+.sub-sub-content.active {
+    display: block;
+}
+
+
+
+/* =================================================
+   BOUTON FERMER STICKY (TOUJOURS VISIBLE)
+   ================================================= */
+
+.close-accordion {
+    position: sticky;
+    top: 10px; /* Un petit espace avec le haut */
+    z-index: 100;
+
+    margin: 10px 0;
+    padding: 8px 16px;
+
+    background: #ffffff; /* Fond blanc pur pour contraster */
+    border: 2px solid #003d73; /* Bordure bleue comme votre thème */
+    border-radius: 8px;
+    color: #003d73;
+    font-weight: bold;
+
+    cursor: pointer;
+
+box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* Ombre pour l'effet flottant */
+    transition: all 0.2s ease;
+}
+
+.close-accordion:hover {
+    background: #003d73;
+    color: white;
+}
+
+.accordion-content {
+    padding-top: 10px;
+}
+
+/* =================================================
+   ADAPTATION MOBILE & ROTATION FLÈCHE
+   ================================================= */
+
+/* Fait pivoter la flèche quand la section est ouverte */
+.accordion-item.active > .accordion-header::after {
+    transform: rotate(180deg) !important;
+}
+
+@media screen and (max-width: 768px) {
+    /* Force la table des matières sur 2 colonnes */
+    .toc ul {
+        grid-template-columns: repeat(2, 1fr) !important;
+        display: grid !important;
+        gap: 10px !important;
+    }
+    
+    .toc li {
+        white-space: normal !important; /* Permet au texte de revenir à la ligne si trop long */
+        font-size: 0.8em !important;
+    }
+
+    /* Empile la photo et les logos verticalement */
+    .hero {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 20px !important;
+    }
+
+    .hero img {
+        max-width: 90% !important; /* Empêche les logos de dépasser */
+        height: auto !important;
+    }
+
+    /* Ajuste le header pour mobile */
+    .header h1 {
+        font-size: 1.4em !important;
+    }
+    
+    /* Ajuste les marges pour gagner de la place */
+    .accordion {
+        width: 96% !important;
+        margin: 10px auto !important;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Dr. Samir Acherar (HDR), Associate Professor in Organic Chemistry</h1>
+    <p>Reactions and Process Engineering Laboratory (LRGP) — Bioprocesses-Biomolecules axis (BioProMo)</p>
+    <p>Université de Lorraine (UL), Nancy, FRANCE</p>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <img src="Acherar_Photo.jpg" alt="Samir Acherar" height="193">
+    <img src="LOGO.png" alt="LCPM Logo" width="949" height="193">
+
+<!-- CONTACT -->
+<div class="contact">
+    <p>Email: <a href="mailto:samir.acherar@univ-lorraine.fr">samir.acherar@univ-lorraine.fr</a> |
+       Phone: +33 3 72 74 36 87</p>
+    <p>Reactions and Process Engineering Laboratory (LRGP) — UMR CNRS-UL 7274, Université de Lorraine (UL), Nancy, FRANCE</p>
+</div>
+
+<div class="toc">
+    <strong>Contents</strong>
+    <ul>
+        <li><a href="#status">Status</a></li>
+        <li><a href="#keywords">Keywords</a></li>
+        <li><a href="#biography">Biography</a></li>
+        <li><a href="#teaching">Teaching Activity</a></li>
+        <li><a href="#admin">Administrative Responsibilities</a></li>
+        <li><a href="#service">Academic & Professional Service</a></li>
+        <li><a href="#phd">Doctoral Student Supervision</a></li>
+        <li><a href="#fundings">Fundings</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#publications">Publications</a></li>
+    </ul>
+</div>
+
+<!-- ACCORDIONS -->
+<div class="accordion">
+
+    <div class="accordion-item" id="status">
+        <div class="accordion-header">Status</div>
+
+  <button class="close-accordion" aria-label="Fermer cette section">
+      ✕ Fermer
+  </button>
+
+        <div class="accordion-content">
+            <p><strong>Current Position:</strong> Associate Professor (Maître de conférences — HDR) in Organic Chemistry at Université de Lorraine</p>
+            <p><strong>Affiliation:</strong></p>
+	    <ul style="list-style-type: disc; margin-left: 40px;">
+    		<li><strong>LCPM</strong> (UMR CNRS-UL 7375) <strong>from 09/2007 to 12/2025</strong></li>
+    		<li><strong>LRGP</strong> (UMR CNRS-UL 7274) — Bioprocesses-Biomolecules axis (BioProMo) <strong>since 01/2026</strong></li>
+ </ul>      
+            <p><strong>Address:</strong> Grandville Campus, Ecole Nationale Supérieure des Industries Chimiques (ENSIC), 1 rue Grandville BP 20451, 54001 Nancy Cedex, FRANCE</p>
+            <p><strong>Research Focus:</strong> Synthesis and conformational behaviour of new pseudopeptides (Foldamers) containing bis-nitrogen analogues of α-amino acids as well as on the solid phase peptide synthesis (SPPS) of peptide-targeting agents for biological applications (targeted anticancer PDT, Selective Positron Emission Tomography (PET) tracers for imaging tumors, Neurodegenerative diseases, Cerebrovascular diseases...)</p>
+<p><strong><mark>Scientific Production:</mark> <mark>Total of <span style="color:red;">82</span></mark></strong></p>
+	    <ul style="list-style-type: disc; margin-left: 40px;">
+    		<li><u>Articles & Book Chapters:</u> <strong><span style="color:red;">69 (66 & 3)</span></strong></li>
+    		<li><u>Editorial Articles:</u> <strong><span style="color:red;">1</span></strong></li>
+    		<li><u>Outreach Articles:</u> <strong><span style="color:red;">12</span></strong></li>
+</ul>      
+	    <a href="https://scholar.google.fr/citations?user=ZiAI_fgAAAAJ&hl=fr" target="_blank" style="text-decoration:none;">
+    <img src="Google_Scholar.png" alt="Google Scholar" style="height:50px;">
+</a>
+	   <a href="https://orcid.org/0000-0002-8776-1632" target="_blank" style="text-decoration:none;">
+    <img src="ORCID.png" alt="ORCID" style="height:50px;">
+</a>
+	<a href="https://www.researchgate.net/profile/Samir_Acherar" target="_blank" style="text-decoration:none;">
+    <img src="RG.png" alt="ResearchGate" style="height:50px;">
+</a>
+	<a href="https://hal.science/search/index/q/*/authIdHal_s/samir-acherar" target="_blank" style="text-decoration:none;">
+    <img src="HAL.png" alt="Archive Ouverte HAL" style="height:50px;">
+</a>
+        </div>
+    </div>
+
+    <div class="accordion-item" id="keywords">
+        <div class="accordion-header">Keywords</div>
+
+  <button class="close-accordion" aria-label="Fermer cette section">
+      ✕ Fermer
+  </button>
+ 
+       <div class="accordion-content">
+            Organic Synthesis, Peptides, Pseudopeptides, Foldamers, Biomaterials, Targeting Agents, Drug Delivery, Photodynamic Therapy, Theranostic, Radiotheranostic, Cancer Diseases, Neurodegenerative Diseases, Cerebrovascular Diseases, Nuclear Medicine
+        </div>
+    </div>
+
+    <div class="accordion-item" id="biography">
+        <div class="accordion-header">Biography</div>
+
+  <button class="close-accordion" aria-label="Fermer cette section">
+      ✕ Fermer
+  </button>
+ 
+       <div class="accordion-content">
+            <p>Samir Acherar was born on July 11, 1977 in Algiers (Algeria) and he settled at an early age with his parents and siblings in Marseilles (France). He did his university education in Chemistry at Paul Cezanne University in the same city. After receiving his Diploma in General Studies of Chemistry (DEUG, second in his class), B.Sc. degree (first in class) and M.Sc. with honours, Samir’s passion for organic chemistry led him to complete a PhD in the Selective Organic Reactivity (ROS) Laboratory under the supervision of Pr. H. Monti and Dr. G. Audran. His PhD project was defended in May 2004 with highest honours and dealt with the enantioselective synthesis of carbasugars and natural products starting from enantiopure building blocks obtained by enzymatic resolution of five-membered ring ketones.</p>
+	    <p>Samir Acherar began his scientific career as postdoctoral researcher in the research groups led by Pr. G. Deslongchamps at New Brunswick University (Fredericton, Canada) from July 2004 until July 2005 and Dr. F.-X. Felpin at the University of Bordeaux I (Talence, France) from February 2006 until August 2006 to work respectively on the hemisynthesis of taxane derivatives and total synthesis of natural products of therapeutic value.</p>
+	    <p>He started out on his teaching career as temporary Assistant Professor of Chemistry from September 2006 until August 2007 at the University of Paris-Sud XI (Orsay, France) with a research project conducted in the research group led by Pr. M.-C. Scherrmann relating to the total synthesis of high loading capacity PEG-based supports. In September 2007, he joined the Faculty of Science and Technology of the "Université de Lorraine" (UL) at Nancy (France) as an Assistant Professor of Organic Chemistry with a research conducted at the "Laboratoire de Chimie Physique Macromoléculaire" (LCPM, UMR CNRS-UL 7375).</p>
+	    <p>In 2017, Samir Acherar obtained his Habilitation to Direct Research (HDR) in Chemistry from the University of Lorraine (Associate Professor) and became "Targeted Peptides and Photodynamic Therapy (PDT)" theme leader at LCPM.</p>
+	    <p>His current research focuses on the synthesis and conformational behaviour of new pseudopeptides (Foldamers) containing bis-nitrogen analogues of α-amino acids as well as on the solid phase peptide synthesis (SPPS) of peptide-targeting agents for biological applications (targeted anticancer PDT, Selective Positron Emission Tomography (PET) tracers for imaging tumors, , Neurodegenerative diseases, Cerebrovascular diseases...)</p>
+        </div>
+    </div>
+
+    <div class="accordion-item" id="teaching">
+        <div class="accordion-header">Teaching Activity</div>
+
+  <button class="close-accordion" aria-label="Fermer cette section">
+      ✕ Fermer
+  </button>
+
+        <div class="accordion-content">
+            <p>From 2002 to 2004, Samir Acherar taught Physical Chemistry (75 hours, B. Sc. level) at Paul Cezanne University (Marseilles, France) during his PhD period.</p>
+	    <p>In 2006-2007, he provided General and Organic Chemistry, and Molecular Modelling courses (214 hours, B. Sc. and M. Sc. levels) at  University of Paris-Sud XI (Orsay, France) as Temporary Assistant Professor of Organic Chemistry.</p>
+	    <p>Since 2007, Samir Acherar has been teaching General and Organic Chemistry courses (B. Sc. and M. Sc. levels) at the "Université de Lorraine" (Nancy, France) and specifically at the Faculty of Science and Technology and different French National Engineering Schools (ENSIC, EEIGM and ENSGSI).</p>
+	    <p>Since September 2024, Samir Acherar is responsible of the “amino acids-peptides, sugars, heterochemistry" teaching unit of the Master of Chemistry (track "Organic Synthesis, Bioactive and Biosourced Molecules" (SOMBio in french)) (Master 1).</p>
+        </div>
+    </div>
+
+<div class="accordion-item" id="admin">
+    <div class="accordion-header">Administrative Responsibilities</div>
+
+  <button class="close-accordion" aria-label="Fermer cette section">
+      ✕ Fermer
+  </button>
+ 
+    <div class="accordion-content">
+
+	<div class="sub-header">Expertise for Funding Agencies</div>
+	<div class="sub-content">
+    	    <p><strong>Swiss National Science Foundation (SNSF)</strong> — Evaluation of a full proposal project submitted in 2025.</p>
+    	    <p><strong>Austrian Science Fund (FWF)</strong> — Evaluation of a grant application submitted in 2025.</p>
+	    <p><strong>Higher Education and Science Committee (HESC) of the Republic of Armenia</strong> — Evaluation of a full proposal project submitted to the "Consolidator Grant for Research Units - 2024" call in 2024.</p>
+    	    <p><strong>Toulouse Initiative for Research Impact on Society (TIRIS)</strong> — Evaluation of a full proposal project submitted to the "Scaling-up science program" in 2024.</p>
+    	    <p><strong>Austrian Science Fund (FWF)</strong> — Evaluation of a full proposal project submitted to the "Principal Investigator Projects" funding program in 2024.</p>
+	    <p><strong>French Agency of Biomedicine</strong> — Evaluation of a full proposal project submitted to the call for research tenders "Research and Transplantation 2024" in 2024.</p>
+    	    <p><strong>Royal Society of Chemistry (RSC)</strong> — Evaluation of an applicant wishing to become an Associate member (AMRSC) in 2023.for the French National Research Agency (ANR).</p>
+    	    <p><strong>French Funding Agency of Research (ANR)</strong> — Evaluation of two full proposal projects (Phase 2) in 2023.</p>
+	</div>
+        
+
+	<div class="sub-header">National</div>
+        <div class="sub-content">
+            <p><strong>Innovation focal point</strong> for the LCPM Laboratory at the Chemical Institute of CNRS since December 2022.</p>
+            <p><strong>President of the general baccalaureate juries</strong> for the September 2014 session (H. Poincaré college) in Nancy, France (September 17-19, 2014).</p>
+        </div>
+
+        <div class="sub-header">Local / Institutional</div>
+        <div class="sub-content">
+            <p><strong>Member of the Local Scientific Committee</strong> of the the international “<a href="https://www.pdt2026.com/" target="_blank">Photodynamic Therapy and Photodiagnosis Update</a>” conference in Nancy, France (October 26-30, 2026).</p>
+	    <p><strong>Member of the Local Scientific Committee and Chairman</strong> of the PDT School session of the international “<a href="https://www.pdt2022.com" target="_blank">Photodynamic Therapy and Photodiagnosis Update</a>” conference in Nancy, France (October 24-28, 2022).</p>
+	    <p><strong>Member of the Local Scientific Committee</strong> of the the international “<a href="https://pdt2016.sciencesconf.org/" target="_blank">Photodynamic Therapy and Photodiagnosis Update</a>” conference in Nancy, France (October 24-28, 2016).</p>
+        </div>
+
+        <div class="sub-header">Laboratory</div>
+        <div class="sub-content">
+            <p><strong>Member of the Executive Board</strong> of the LCPM Laboratory since February 2024.</p>
+            <p><strong>First aid rescue worker</strong> at LCPM Laboratory (certified since 2021).</p>
+            <p><strong>Tail leader</strong> at LCPM Laboratory during emergency evacuation procedures since 2017.</p>
+            <p><strong>Organizer and Chairman</strong> of the LCPM's seminars with the participation of French and Foreign guest speakers (2010-2019).</p>
+        </div>
+
+    </div>
+</div>
+
+ 
+<div class="accordion-item" id="service">
+    <div class="accordion-header">Academic and Professionnal Service</div>
+
+  <button class="close-accordion" aria-label="Fermer cette section">
+      ✕ Fermer
+  </button>
+
+    <div class="accordion-content">
+
+        <div class="sub-header">Editorial Service</div>
+        <div class="sub-content">
+            <p><strong>Guest Editor</strong> of the Special Issue on “<a href="https://www.mdpi.com/journal/ijms/special_issues/12G9Z9LM4B" target="_blank">Research Advances in Photodynamic Therapy</a>” in the journal International Journal of Molecular Sciences (IF 5.6) in 2025-2026.</p>
+            <p><strong>Editorial Board Member of International Journal of Molecular Sciences</strong> (IJMS - MDPI) since 2024.</p>
+            <p><strong>Member of the Topical Advisory Panel</strong> (IJMS - MDPI) for International Journal of Molecular Sciences (MDPI) since 2024.</p>
+            <p><strong>Guest Editor</strong> of the Special Issue on “<a href="https://www.mdpi.com/journal/ijms/special_issues/09XO159A44" target="_blank">Solid-Phase Peptides: Syntheses and Applications</a>” in the journal International Journal of Molecular Sciences (IF 5.6) in 2024-2025.</p>
+            <p><strong>Guest Editor</strong> of the Special Issue on “<a href="https://www.frontiersin.org/research-topics/32784/recent-advances-in-medical-radiation-technology" target="_blank">Recent Advances in Medical Radiation Technology</a>” in the journal Frontiers in Chemistry (IF 5.545) in 2023.</p>
+            <p><strong>Manuscript and Book reviewer in the peer review process</strong> for various International Journals and Publishers (ACS, RSC, Wiley, Elsevier, MDPI, Bentham Science, DovePress) since 2014.</p>
+        </div>
+
+        <div class="sub-header">Faculty Search Committee</div>
+        <div class="sub-content">
+            <p><strong>Member of the Recruitment Jury</strong> for an Assistant Engineer in Chemical Synthesis position at Université de Lorraine in 2025.</p>
+            <p><strong>Member of the Recruitment Jury</strong> for an Assistant Professor position at Aix-Marseille University in 2023.</p>
+            <p><strong>Member of the Recruitment Jury</strong> for an Assistant Professor position at University of Limoges in 2021.</p>
+            <p><strong>Member of the Recruitment Jury</strong> for a temporary Assistant Professor of Chemistry at Université de Lorraine in 2018.</p>
+        </div>
+
+        <div class="sub-header">Doctoral Committee</div>
+        <div class="sub-content">
+            <p><strong>External reviewer in PhD committee</strong> of <a href="https://theses.fr/s373053" target="_blank">Louis HOSPITAL</a> at Aix-Marseille University in December 2025.</p>
+            <p><strong>Invited member of PhD committee</strong> for <a href="https://theses.fr/2024LORR0140" target="_blank">Morgane MOINARD</a> at Université de Lorraine in November 2024.</p>
+	    <p><strong>Invited member of PhD committee</strong> for Rabiga KUDAIBERGENOVA at Taraz Regional University named after M.Kh.Dulaty (Taraz, Kazakhstan) in April 2024.</p>
+            <p><strong>Invited member of PhD committee</strong> for Bibigul KENZHEBAYEVA at Satbayev University (Almaty, Kazakhstan) in August 2023.</p>	    
+	    <p><strong>Invited member of PhD committee</strong> for <a href="https://theses.fr/2022LORR0177" target="_blank">Batoul DHAINI</a> at Université de Lorraine in November 2022.</p>
+	    <p><strong>External reviewer in PhD committee</strong> of <a href="https://theses.fr/2022UCFAC033" target="_blank">Maxime PYPEC</a> at Clermont Auvergne University in July 2022.</p>
+            <p><strong>External reviewer in PhD committee</strong> of <a href="https://theses.fr/2021LILUS101" target="_blank">Abhishek KUMAR</a> at University of Lille in June 2021.</p>
+            <p><strong>External reviewer in PhD committee</strong> of <a href="https://theses.fr/2021AIXM0065" target="_blank">Maxence HOLZRITTER</a> at Aix-Marseille University in January 2021.</p>
+            <p><strong>Invited member of PhD committee</strong> for Amina BEN MIHOUB at Amar Telidji University (Laghouat, Algeria) in January 2019.</p>
+            <p><strong>Invited member of PhD committee</strong> for <a href="https://theses.fr/2018LORR0325" target="_blank">Meriem EL FOUNI</a> at Université de Lorraine in December 2018.</p>
+	    <p><strong>Invited member of PhD committee</strong> for <a href="https://theses.fr/2017LORR0231" target="_blank">Zahra YOUSSEF</a> at Université de Lorraine in December 2017.</p>
+	    <p><strong>Invited member of PhD committee</strong> for <a href="https://theses.fr/2016LORR0122" target="_blank">Amirah MOHD GAZZALI</a> at Université de Lorraine in September 2016.</p>
+	    <p><strong>Member of the Individual Monitoring Committee</strong> for seven PhD students at Université de Lorraine since 2017.</p>
+        </div>
+        
+    </div>
+</div>
+
+<div class="accordion-item" id="phd">
+    <div class="accordion-header">Doctoral Student Supervision</div>
+ 
+  <button class="close-accordion" aria-label="Fermer cette section">
+      ✕ Fermer
+  </button>
+
+    <div class="accordion-content">
+
+        <div class="sub-header">Official Supervision</div>
+        <div class="sub-content">
+            <p><strong><a href="https://theses.fr/s425043" target="_blank">Héloïse VINCENT</a></strong> (2025-2028).</p>
+            <p><strong><a href="https://theses.fr/s423524" target="_blank">Manuarii DIDIER</a></strong> (2025-2028).</p>
+            <p><strong><a href="https://theses.fr/s405666" target="_blank">Souleymane SARR</a></strong> (2024-2027).</p>
+            <p><strong><a href="https://theses.fr/s373966" target="_blank">Benjamin COQUELLE</a></strong> (2023-2026).</p>
+            <p><strong><a href="https://theses.fr/s373904" target="_blank">Abir DHIMEN</a></strong> (2023-2026).</p>
+            <p><strong><a href="https://theses.fr/2023LORR0113" target="_blank">Laurène WAGNER</a></strong> (2019-2022). <strong>2024 thesis prize of Université de Lorraine</strong>.</p>
+            <p><strong><a href="https://theses.fr/2020LORR0186" target="_blank">Hong-Ngoc PHAM</a></strong> (2017-2020).</p>
+            <p><strong><a href="https://theses.fr/2021LORR0045" target="_blank">Ludivine LARUE</a></strong> (2017-2020).</p>
+            <p><strong><a href="https://theses.fr/2015LORR0232" target="_blank">Eugénie ROMERO</a></strong> (2012-2015).</p>
+            <p><strong><a href="https://theses.fr/2012LORR0230" target="_blank">Ralph-Olivier MOUSSODIA</a></strong> (2012-2015).</p>
+        </div>
+
+        <div class="sub-header">Informal / Co-Mentorship</div>
+        <div class="sub-content">
+            <p><strong><a href="https://theses.fr/2024LORR0140" target="_blank">Morgane MOINARD</a></strong> (2021-2024). <strong>2025 thesis prize of Université de Lorraine</strong> / <strong>2025 thesis prize of the French Society of Photobiology (SFPb)</strong> / <strong>2025 thesis prize of the French Research Network (GDR MAPYRO)</strong> / <strong>2025 thesis prize of the French Society of Chemistry (SFC) – "Photochemistry, Photophysic and Photosciences (SP2P)" Subdivision </strong>.</p>
+	    <p><strong><a href="https://theses.fr/2022LORR0177" target="_blank">Batoul DHAINI</a></strong> (2019-2022).</p>
+	    <p><strong><a href="https://theses.fr/2017LORR0231" target="_blank">Zahra YOUSSEF</a></strong> (2014-2017).</p>
+	    <p><strong><a href="https://theses.fr/2018LORR0325" target="_blank">Meriem EL FOUNI</a></strong> (2014-2018).</p>
+    	    <p><strong><a href="https://theses.fr/2016LORR0122" target="_blank">Amirah MOHD GAZZALI</a></strong> (2013-2016).</p>
+        </div>
+
+        <div class="sub-header">International Hosting / Mentorship</div>
+        <div class="sub-content">
+            <p><strong>Hosted PhD student</strong> Ameni LASSOUED from Laboratory of Physical Chemistry of Materials (University of Monastir, Tunisia) (hosted on 3- and 3-month fellowships between 2024 and 2025).</p>
+            <p><strong>Hosted PhD student</strong> Hayfa MKACHER from Laboratory of Physical Chemistry of Materials (University of Monastir, Tunisia) (hosted on 3- and 3-month fellowships between 2020 and 2021).</p>
+	    <p><strong>Overseas Research Supervisor</strong> with Satbayev University (Almaty, Kazakhstan) for the PhD thesis of Bibigul KENZHEBAYEVA (hosted on 11- and 5-month fellowships between 2020 and 2021).</p>
+            <p><strong>Overseas Research Supervisor</strong> with Taraz Regional University named after M.Kh.Dulaty (Taraz, Kazakhstan) for the PhD thesis of Rabiga KUDAIBERGENOVA (hosted on 1-month fellowship in 2019).</p>
+            <p><strong>Hosted PhD student</strong> Chadlia MCHIRI from Laboratory of Physical Chemistry of Materials (University of Monastir, Tunisia) (hosted on 2- and 3-month fellowships between 2016 and 2017).</p>
+	    <p><strong>Overseas Research Supervisor</strong> with Amar Telidji University (Laghouat, Algeria) for the PhD thesis of Amina BN MIHOUB (hosted on 18-month fellowship between 2016 and 2018).</p>
+        </div>
+
+    </div>
+</div>
+
+
+   <div class="accordion-item" id="fundings">
+    <div class="accordion-header">Fundings</div>
+
+  <button class="close-accordion" aria-label="Fermer cette section">
+      ✕ Fermer
+  </button>
+
+    <div class="accordion-content">
+
+        <div class="sub-header">Principal Investigator</div>
+        <div class="sub-content">
+            <p><strong><a href="https://research.ubc.ca/news/july-10-2025/eight-ubc-doctoral-projects-being-supported-through-collaboration-cnrs" target="_blank">1 PhD fellowship funded by UBC-CNRS PhD Joint Program</a></strong> (2025-2028) — Co-Principal Investigator with Dr. Céline FROCHOT.</p>
+            <p><strong>1 Post-doctoral fellowhip</strong> (2025-2026) funded by B4B Interdisciplinary Program of the Lorraine Université d'Excellence (LUE) — Co Principal Investigator with Dr. Florence DUMARCAY.</p>
+            <p><strong>1 maturation project</strong> funded by SATT SAYENS (2024-2026).</p>
+            <p><strong>1 PhD fellowship</strong> co-funded by Région Grand-Est & Nancyclotep (2023-2026).</p>
+            <p><strong>1 PhD fellowship</strong> funded by the Ministry of Higher Education, Research and Innovation (2023-2026).</p>
+            <p><strong>1 PhD fellowship</strong> co-funded by the Ministry of Higher Education, Research and Innovation & Nancyclotep (2019-2022).</p>
+            <p><strong>1 Project 911 Vietnamese Government PhD Scholarship</strong> (2017-2020).</p>
+            <p><strong>9 Grants for hosting foreign PhD students</strong> since 2016 Tunisia ; 2016-2018 Algeria ; 2019, 2020 and 2023 Kazakhstan.</p>
+            <p><strong>3 Post-doctoral fellowhips</strong> (2009-2010, 2014-2015 and 2016-2017) co-funded by Lorraine Region & Université de Lorraine.</p>
+        </div>
+
+        <div class="sub-header">Partner</div>
+        <div class="sub-content">
+            <p><strong>1 PhD fellowship</strong> funded by the Ministry of Higher Education, Research and Innovation (2025-2028).</p>
+	    <p><strong>1 Emergence Project</strong> (2025) funded by B4B LUE program.</p>
+	    <p><strong>1 Moonshot Project</strong> (<a href="https://www.pepr-luma.fr/en/homepage/" target="_blank">PEPR LUMA</a>) — « Axis 4: Health / Light and molecular targets for the phototherapies of tomorrow »  funded by  the « France 2030 » Investment Plan (2024-2028) .</p>
+	    <p><strong>1 PCSI 2023</strong> ITMO Cancer — « Approches interdisciplinaires des processus oncogéniques et perspectives thérapeutiques : Apports de la physique, de la chimie et des sciences de l’ingénieur à l’oncologie » funded by the the French National Institute of Health and Medical Research (Inserm) (2023-2026).</p>
+    	    <p><strong>1 PLBIO 2021</strong> « Biologie et Sciences du Cancer » funded by the National Institut of Cancer (INCa) (2022-2023).</p>
+	    <p><strong>1 Euronanomed III Project</strong> (2021-2024) funded by the French National Research Agency (ANR).</p>
+	    <p><strong>1 Malaysia France Bilateral Research Collaboration 2021</strong> (MATCH 2021) funded by Campus France Malaysia (2021-2022).</p>
+	    <p><strong>1 Start-Airr Project</strong> (2021) funded by I-SITE Université Lille Nord-Europe.</p>
+	    <p><strong>1 Interdisciplinary Project</strong> (2021) funded by University of Lorraine.</p>
+	    <p><strong>2 Mirabelle+ Projects</strong> (2017-2019, 2019-2021) funded by the Lorraine Université d'Excellence (LUE).</p>
+	    <p><strong>2 Post-doctoral fellowships</strong> (2019-2020) funded by the Lorraine Université d'Excellence (LUE).</p>
+	    <p><strong>2 Incitation Projects</strong> (2019) funded by the Lorraine Université d'Excellence (LUE).</p>
+	    <p><strong>1 Interregional Tenders 2015</strong> Grand-Est Region and Conference “Interregional Coordination” of the Grand-Est (CCIR) (2015-2017) funded by the French League Against Cancer.</p>
+	    <p><strong>1 Emergence Project</strong> of the Grand-Est Cancer Research Institute (2014).</p>
+	    <p><strong>1 National Cancer Institute (INCA) Project</strong> (2011-2014).</p>
+	    <p><strong>2 Euronanomed II Projects</strong> (2014-2017, 2015-2018) funded by the French National Research Agency (ANR).</p>
+	    <p><strong>1 Post-doctoral fellowship</strong> (2008-2009) funded by Lorraine Region and Université de Lorraine.</p>
+        </div>
+ 
+    </div>
+</div>
+
+   
+    <div class="accordion-item" id="membership">
+        <div class="accordion-header">Membership</div>
+
+  <button class="close-accordion" aria-label="Fermer cette section">
+      ✕ Fermer
+  </button>
+
+        <div class="accordion-content">
+            <p><strong>Member of the <a href="https://www.eurpepsoc.com/" target="_blank">European Peptide Society</a> (EPS)</strong> since 2015.</p>
+            <p><strong>Member of the <a href="https://www.gfpp.fr/en/home/" target="_blank">Groupe Français des Peptides et Protéines </a> (GFPP)</strong> since 2007.</p>
+	    <p><strong>Member of the GraduertenKolleg: GRK 532</strong> (2009-2013), GRK CDFA 01-13 « Physical Chemistry of biofunctional molecular assemblies » (2013-2017).</p>
+        </div>
+    </div>
+
+    <div class="accordion-item" id="publications">
+        <div class="accordion-header">Publications</div>
+
+  <button class="close-accordion" aria-label="Fermer cette section">
+      ✕ Fermer
+  </button>
+
+        <div class="accordion-content">
+
+	 <div class="sub-header">Outreach Articles <strong><span style="color:black;">(12)</span></strong></div>
+            <div class="sub-content">
+
+    <!-- FILTRE PAR ANNÉE -->
+    <div class="year-filter">
+        <button data-year="all" class="active">All</button>
+        <button data-year="2025">2025</button>
+        <button data-year="2024">2024</button>
+        <button data-year="2018">2018</button>
+    	<button onclick="collapseAllSubSections(this)" style="background:#cc0000; color:white; font-weight:bold; margin-left:15px; border:none; border-radius:4px; cursor:pointer; padding:5px 10px;">Collapse All</button>
+	</div>
+
+                <div class="sub-sub-header"><strong><span style="color:red;">2025</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2025">
+	    <p><strong>[12] "<a href="https://ottawa.office.cnrs.fr/les-laureats-des-phd-joint-programmes-au-canada/" target="_blank">Les lauréats des PhD Joint Programmes au Canada</a>"</strong>, CNRS Ottawa.</p>
+      	    </div>
+            <div class="publication" data-year="2025">
+      	    <p><strong>[11] "<a href="https://research.ubc.ca/news/july-10-2025/eight-ubc-doctoral-projects-being-supported-through-collaboration-cnrs" target="_blank">Eight UBC doctoral projects being supported through collaboration with CNRS</a>"</strong>, The University of British Columbia.</p>
+            </div>
+            <div class="publication" data-year="2025">
+	    <p><strong>[10]</strong> <em>C. Frochot, S. Acherar, H. Vincent</em>, <strong>"<a href="https://factuel.univ-lorraine.fr/article/la-therapie-photodynamique-dans-le-traitement-du-cancer-du-sein-rencontre-avec-celine-frochot-chercheuse-au-laboratoire-reactions-et-genie-des-procedes/" target="_blank">La PDT dans le traitement du cancer du sein : rencontre avec Céline Frochot chercheuse au LRGP</a>"</strong>, Factuel Université de Lorraine.</p>
+            </div>
+            <div class="publication" data-year="2025">
+	    <p><strong>[9]</strong> <em>S. Acherar, N. Delhem, C. Frochot</em>, <strong>"<a href="https://www.insis.cnrs.fr/fr/cnrsinfo/vers-une-nouvelle-therapie-lumineuse-pour-vaincre-le-cancer-de-lovaire" target="_blank">Vers une nouvelle thérapie lumineuse pour vaincre le cancer de l’ovaire</a>"</strong>, CNRS Ingénierie.</p>           
+            </div>            
+            <div class="publication" data-year="2025">
+	    <p><strong>[8]</strong> <em>C. Frochot, S. Acherar</em>, <strong>"<a href="https://www.calameo.com/read/007726056c2a516db7ae2" target="_blank">La PDT pour soigner des cancers</a>"</strong>, Rapport d'activité du Pôle Scientifique EMPP 2024, pages 8-13.</p>
+            </div>
+            <div class="publication" data-year="2025">
+	    <p><strong>[7]</strong> <em>L. Wagner, C. Collet, S. Acherar</em>, <strong>"<a href="https://www.calameo.com/read/007726056c2a516db7ae2" target="_blank">Laurène Wagner doctorante LCPM – Prix de thèse de l’école doctorale SIMPPÉ</a>"</strong>, Rapport d'activité du Pôle Scientifique EMPP 2024, page 7.</p>
+            </div>
+	    </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2024</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2024">	  
+	    <p><strong>[6]</strong> <em>L. Wagner, C. Collet, S. Acherar</em>, <strong>"<a href="https://factuel.univ-lorraine.fr/article/prix-de-these-2024-laurene-wagner-ecole-doctorale-simmpe/" target="_blank">Prix de thèse 2024 : Laurène Wagner – École doctorale SIMMPé</a>"</strong>, Factuel Université de Lorraine.</p>
+            </div>           
+            <div class="publication" data-year="2024">
+	    <p><strong>[5]</strong> <em>C. Collet, S. Acherar</em>, <strong>"<a href="https://www.calameo.com/read/0077260564c3d8948af59" target="_blank">Région Grand EST – Projet INTELLIGENT</a>"</strong>, Rapport d'activité du Pôle Scientifique EMPP 2023, page 70.</p>               
+            </div>          
+            <div class="publication" data-year="2024">
+	    <p><strong>[4]</strong> <em>S. Acherar, N. Delhem, C. Frochot</em>, <strong>"<a href="https://www.calameo.com/read/0077260564c3d8948af59" target="_blank">Projet CANCER INSERM : collaboration Lille</a>"</strong>, Rapport d'activité du Pôle Scientifique EMPP 2023, page 65.</p>
+            </div>          
+            <div class="publication" data-year="2024">
+	    <p><strong>[3]</strong> <em>S. Acherar, C. Frochot</em>, <strong>"<a href="https://www.calameo.com/read/0077260564c3d8948af59" target="_blank">PEPR LUMA : Interaction lumière-matière</a>"</strong>, Rapport d'activité du Pôle Scientifique EMPP 2023, page 53.</p>
+            </div>
+            </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2018</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2018">	    
+	    <p><strong>[2]</strong> <em>S. Acherar, C. Frochot, C. Collet</em>, <strong>"<a href="https://factuel.univ-lorraine.fr/article/chimie-lutter-contre-le-cancer-avec-le-ciblage-moleculaire/" target="_blank">Chimie : Lutter contre le cancer avec le ciblage moléculaire</a>"</strong>, Factuel Université de Lorraine.</p>
+            </div>          
+            <div class="publication" data-year="2018">
+	    <p><strong>[1]</strong> <em>S. Acherar, C. Frochot, C. Collet</em>, <strong>"<a href="https://doi.org/10.64628/AAK.353vc5sgu" target="_blank">Lutter contre le cancer avec le ciblage moléculaire</a>"</strong>, The Conversation France.</p>               
+            </div>
+            </div>
+            </div>
+
+            <div class="sub-header">Editorial Articles <strong><span style="color:black;">(1)</span></strong></div>
+            <div class="sub-content">
+
+    <!-- FILTRE PAR ANNÉE -->
+    <div class="year-filter">
+        <button data-year="all" class="active">All</button>
+        <button data-year="2024">2024</button>
+	<button onclick="collapseAllSubSections(this)" style="background:#cc0000; color:white; font-weight:bold; margin-left:15px; border:none; border-radius:4px; cursor:pointer; padding:5px 10px;">Collapse All</button>
+    </div>
+
+		<div class="sub-sub-header"><strong><span style="color:red;">2024</span></strong></div>
+            <div class="sub-sub-content">
+ <div class="publication" data-year="2024">
+  <p><strong>[1]</strong> <em>S. Acherar</em>, <strong>"<a href="https://www.frontiersin.org/articles/10.3389/fchem.2024.1360379/full" target="_blank">Editorial: Recent advances in medical radiation technology</a>"</strong>, Front. Chem. 2024, 12, 1360379.
+  </p>
+</div>
+
+            </div>                
+            </div>
+
+            <div class="sub-header">Articles & Book Chapters <strong><span style="color:black;">(69)</span></strong></div>
+            <div class="sub-content">
+
+    <!-- FILTRE PAR ANNÉE -->
+    <div class="year-filter">
+        <button data-year="all" class="active">All</button>
+        <button data-year="2026">2026</button>
+        <button data-year="2025">2025</button>
+        <button data-year="2024">2024</button>
+        <button data-year="2023">2023</button>
+        <button data-year="2022">2022</button>
+        <button data-year="2021">2021</button>
+        <button data-year="2020">2020</button>
+        <button data-year="2019">2019</button>
+        <button data-year="2018">2018</button>
+        <button data-year="2017">2017</button>
+        <button data-year="2016">2016</button>
+        <button data-year="2015">2015</button>
+        <button data-year="2013">2013</button>
+        <button data-year="2012">2012</button>
+        <button data-year="2009">2009</button>
+        <button data-year="2007">2007</button>
+        <button data-year="2004">2004</button>
+        <button data-year="2003">2003</button>
+	<button onclick="collapseAllSubSections(this)" style="background:#cc0000; color:white; font-weight:bold; margin-left:15px; border:none; border-radius:4px; cursor:pointer; padding:5px 10px;">Collapse All</button>
+    </div>
+
+            	<div class="sub-sub-header"><strong><span style="color:red;">2026</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2026">
+            <p><strong>[69]</strong> <em>S. Sarr, J. Godard, E. Valzer, E. Czuba, S. Acherar et al.</em>, <strong>"<a href="https://doi.org/10.1039/D5CC05629B" target="_blank">Targeted photodynamic therapy for pancreatic cancer: recent innovations from fundamentals to in vivo and clinical applications (2020–2025)</a>"</strong>, ChemComm.  2026, 62, 3362-3701.</p>
+            </div>
+            <div class="publication" data-year="2026">
+ 	    <p><strong>[68]</strong> <em>C. Coquelle, H.-N. Pham, A. Arrault, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1039/D5OB01724F" target="_blank">Optically active dihydro-1,4-benzoxazines: synthetic, separation, and enzymatic approaches</a>"</strong>, Org. Biomol. Chem. 2026, 24, 1173-1197.</p>
+	    </div>
+	    </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2025</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2025">
+            <p><strong>[67]</strong> <em>A.M. Bamiro, Z.I. Mohd Ismail, S.E. Tuan Sharif, T.A.D. Al-Astani Tengku Din, N. Mohamad, S. Acherar, P. Arnoux, C. Frochot, N. Mat Lazim</em>, <strong>"<a href="https://www.thieme-connect.com/products/ejournals/pdf/10.1055/s-0045-1814741.pdf" target="_blank">Photodynamic Therapy for Head and Neck Cancers: A Review of a Novel, Patient-Friendly Solution and Prospects</a>"</strong>, Ibnosina J. Med. Biomed. Sci. 2025, 17, 147–157.</p>
+	    </div>
+            <div class="publication" data-year="2025">           
+	    <p><strong>[66]</strong> <em>T. Bastogne, L. Wagner, S. Acherar, G. Karcher, C. Collet</em>, <strong>"<a href="https://www.nature.com/articles/s41598-025-18181-w.pdf" target="_blank">A hybrid innovation method based on quality by design and agile scrum paradigms for the development of medicinal products</a>"</strong>, Sci. Rep. 2025, 15, 33666.</p>        
+	    </div>
+            <div class="publication" data-year="2025">
+            <p><strong>[65]</strong> <em>B. Dhaini, J. Daouk, H. Schohn, P. Arnoux,  V. Jouan-Hureaux, A. Moussaron, A. Hagege, M. Achard, S. Acherar, T. Hamieh, C. Frochot</em>, <strong>"<a href="https://www.mdpi.com/1424-8247/18/5/672/pdf?version=1746718868" target="_blank">Lanthanides-based nanoparticles conjugated with rose bengal for FRET-mediated X-ray-induced PDT</a>"</strong>, Pharmaceuticals 2025, 18, 672 (Invitation, No APC).</p>        
+	    </div>
+            <div class="publication" data-year="2025">
+            <p><strong>[64]</strong> <em>H. Mkacher, R. Chaâbane-Banaoues, S. Hrichi, P. Arnoux, H. Babba, C. Frochot, H. Nasri, S. Acherar</em>, <strong>"<a href="https://www.mdpi.com/1422-0067/26/5/1991/pdf?version=1740506936" target="_blank">Synthesis, physicochemical properties and anti-fungal activities of new meso-arylporphyrins</a>"</strong>, Int. J. Mol. Sci. 2025, 26, 1991 (Invitation, No APC).</p>        
+	    </div>
+            <div class="publication" data-year="2025">
+            <p><strong>[63]</strong> <em>H. Mkacher, B. Gassoumi, N. Ehouda Dardouri, S. Nasri, F. Loiseau, F. Molton, T. Roisnel, I. Turowska-Tyrk, H. Ghala, S. Acherar, H. Nasri</em>, <strong>"<a href="https://doi.org/10.1016/j.molstruc.2024.139455" target="_blank">Photophysical, cyclic voltammetry, electron paramagnetic resonance, X-ray molecular structure, DFT calculations and molecular docking study of a new Mn(III) metalloporphyrin</a>"</strong>, J. Mol. Struct. 2025, 1319, 139455.</p>        
+	    </div>
+	    </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2024</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2024">
+            <p><strong>[62]</strong> <em>C. Delaitre, M. Boisbrun, S. Acherar, A. Dias, A. Kleinclauss, M. Achard, M. Colin, T.M. Nguyen, N. Humbert, K. Chmeis, K. Martinez, N. Gilles, P. Robin, S. Lecat, F. Dupuis</em>, <strong>"<a href="https://pubs.acs.org/doi/10.1021/acs.jmedchem.4c01693" target="_blank">Synthesis and pharmacological characterization of fluorescent ligands targeting the angiotensin II receptors derived from agonist, β-arrestin-biased agonist and antogonist</a>"</strong>, J. Med. Chem. 2024, 67, 20275–20297.</p>
+	    </div>
+            <div class="publication" data-year="2024">
+            <p><strong>[61]</strong> <em>L. Boidin, M. Moinard, A. Moussaron, M. Merlier, O. Moralès, G. P. Grolez, M. Baydoun, A. Mohd Gazzali, H. D. Hassan Hadi Abd Allah, Y. Kerbage, P. Arnoux, S. Acherar, C. Frochot, N. Delhem</em>, <strong>"<a href="https://www.sciencedirect.com/science/article/pii/S016836592400316X/pdfft?md5=b9f9c0e15ff45f0cda7eb32dcc89f3e0&pid=1-s2.0-S016836592400316X-main.pdf" target="_blank">Targeted photodynamic therapy using a Vectorized photosensitizer coupled to folic acid analog induces ovarian tumor cell death and inhibits IL-6-mediated inflammation</a>"</strong>, J. Control. Release 2024, 371, 351-370.</p>        
+	    </div>
+	    </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2023</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2023">
+            <p><strong>[60]</strong> <em>A. Ben Mihoub, K. Elkhoury, J. Nel, S. Acherar, E. Velot, C. Malaplate, M. Linder, S. Latifi, C. Kahn, M. Huguet, F. T. Yen, E. Arab-Yehrany</em>, <strong>"<a href="https://www.mdpi.com/1999-4923/15/12/2665/pdf?version=1700814357" target="_blank">Neuroprotective Effect of Curcumin-Loaded RGD Peptide-PEGylated Nanoliposomes</a>"</strong>, Pharmaceutics 2023, 15, 2665 (Invitation, No APC).</p>
+	    </div>
+            <div class="publication" data-year="2023">
+            <p><strong>[59]</strong> <em>Y.T. Ung, E.K.W. Tan, K.P. Beh, M. Vikneswaran, M.A. Zabidi, S. Acherar, C. Frochot, A. Mohd Gazzali</em>, <strong>"<a href="http://philjournalsci.dost.gov.ph/wp-content/uploads/2025/07/synthesis_of_graphene-based_nanoparticles_for_biomedical_applications_.pdf" target="_blank">Synthesis of Graphene-based Nanoparticles for Biomedical Applications – a Mini-review</a>"</strong>, Philipp. J. Sci. 2023, 152, 1939-1952.</p>        
+	    </div>
+            <div class="publication" data-year="2023">
+            <p><strong>[58]</strong> <em>I. Goudiaby, T.E. Malliavin, E. Mocchetti, S. Mathiot, S. Acherar, C. Frochot, M. Barberi-Heyob, B. Guillot, F. Favier, C. Didierjean, C. Jelsch</em>, <strong>"<a href="https://www.mdpi.com/1420-3049/28/14/5603/pdf?version=1690178037" target="_blank">New Crystal Form of Human Neuropilin-1 b1 Fragment with Six Electrostatic Mutations Complexed with KDKPPR Peptide Ligand</a>"</strong>, Molecules 2023, 28, 5603 (Invitation, No APC).</p>
+	    </div>
+            <div class="publication" data-year="2023">
+            <p><strong>[57]</strong> <em>L. Wagner, R. Losantos, K. Selmeczi, C. Frochot, G. Karcher, A. Monari, C. Collet, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1016/j.jinorgbio.2023.112267" target="_blank">Design and synthesis of a new bifunctional chelatig agent: Application for Al18F/177Lu complexation</a>"</strong>, J. Inorg. Biochem. 2023, 246, 112267.</p>        
+	    </div>
+            <div class="publication" data-year="2023">
+            <p><strong>[56]</strong> <em>G. Sugurbekova, E. Nagyzbekkyzy, A. Sarsenova, G. Danlybayeva, S. Anuarbekova, R. Kudaibergenova, C. Frochot, S. Acherar, Y. Zhatkanbayev, N. Moldagulova</em>, <strong>"<a href="https://www.mdpi.com/2071-1050/15/7/6112/pdf?version=1680334889" target="_blank">Sewage Sludge Management and Application in the Form of Sustainable Fertilizer</a>"</strong>, Sustainability 2023, 15, 6112.</p>
+	    </div>
+            <div class="publication" data-year="2023">
+            <p><strong>[55]</strong> <em>L. Lerouge, M. Gries, A. Chateau, J. Daouk, F. Lux, P. Rocchi, J. Cedervall, A.-K. Olsson, O. Tillement, C. Frochot, S. Acherar, N. Thomas, M. Barberi-Heyob</em>, <strong>"<a href="https://www.mdpi.com/1999-4923/15/3/997/pdf?version=1679302393" target="_blank">Targeting glioblastoma-associated macrophages for photodynamic therapy using AGuIX®-design nanoparticles</a>"</strong>, Pharmaceutics 2023, 15, 997 (Invitation, No APC).</p>        
+	    </div>
+            <div class="publication" data-year="2023">
+            <p><strong>[54]</strong> <em>J. Nel, K. Elkhoury, E. Velot, A. Bianchi, S. Acherar, G. Francius, A. Tamayol, S. Grandemange, E. Arab-Tehrany</em>, <strong>"<a href="https://doi.org/10.1016/j.bioactmat.2022.12.027" target="_blank">Functionalized liposomes for targeted breast cancer drug delivery</a>"</strong>, Bioact. Mater. 2023, 24, 401-437.</p>
+	    </div>
+            <div class="publication" data-year="2023">
+            <p><strong>[53]</strong> <em>L. Larue, B. Kenzhebayeva, M. G. Al-Thiabat, V. Juan-Hureaux, A. Mohd-Gazzali, H. A. Wahab, C. Boura, G. Yeligbayeva, U. Nakan, C. Frochot, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1016/j.bioorg.2022.106200" target="_blank">tLyp–1: a peptide suitable to target NRP–1 receptor</a>"</strong>, Bioorg. Chem. 2023, 130, 106200.</p>        
+	    </div>
+	    </div>
+		 <div class="sub-sub-header"><strong><span style="color:red;">2022</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2022">
+            <p><strong>[52]</strong> <em>B. Dhaini, L. Wagner, M. Moinard, J. Daouk, P. Arnoux, H. Schohn, P. Schneller, S. Acherar, T. Hamieh, C. Frochot</em>, <strong>"<a href="https://www.mdpi.com/1424-8247/15/9/1093/pdf?version=1661953854" target="_blank">Importance of rose bengal loaded with nanoparticles for photodynamic anti-cancer therapy</a>"</strong>, Pharmaceuticals 2022, 15, 1093 (Invitation, No APC).</p>
+	    </div>
+            <div class="publication" data-year="2022">
+            <p><strong>[51]</strong> <em>M. Moinard, J. Augustin, M. Carrier, E. Da Maïa, A. Penel, J. Belghiti, M. Nikpayam, C. Gonthier, G. Canlorbe, S. Acherar, N. Delhem, C. Frochot, C. Uzan, H. Azaïs</em>, <strong>"<a href="https://www.mdpi.com/1424-8247/15/8/1034/pdf?version=1661167349" target="_blank">Residual microscopic peritoneal metastases after macroscopic complete cytoreductive surgery for advanced high-grade serous ovarian carcinoma: a target for folate receptor targeted photodynamic therapy?</a>"</strong>, Pharmaceuticals 2022, 15, 1034 (Invitation, No APC).</p>        
+	    </div>
+            <div class="publication" data-year="2022">
+            <p><strong>[50]</strong> <em>L. Wagner, B. Kenzhebayeva, B. Dhaini, S. Boukhlef, A. Moussaron, S. Mordon, C. Frochot, C. Collet, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1016/j.ccr.2022.214702" target="_blank">Folate-based radiotracers for nuclear imaging and radionuclide therapy</a>"</strong>, Coord. Chem. Rev. 2022, 470, 214702.</p>
+	    </div>
+            <div class="publication" data-year="2022">
+            <p><strong>[49]</strong> <em>C. Mchiri, B. Gassoumi, H. Ghalla, S. Acherar, I. Turowska-Tyrke, A. Y.A. Alzahrani, S. Ben Moussa, H. Nasri</em>, <strong>"<a href="https://doi.org/10.1016/j.jssc.2022.123364" target="_blank">New cadmium(II) porphyrin-based coordination dimer: Experimental and theoretic studies</a>"</strong>, J. Solid State Chem. 2022, 314, 123364.</p>        
+	    </div>
+            <div class="publication" data-year="2022">
+            <p><strong>[48]</strong> <em>C. Mchiri, H. Edziri, H. Hajji, M. Bouachrine, S. Acherar, C. Frochot, H. O. Badr Eldine, S. Ben Moussa, H. Nasri</em>, <strong>"<a href="https://doi.org/10.1007/s12039-021-02022-0" target="_blank">2-Aminopyridine Cadmium (II) meso-chlorophenylporphyrin coordination compound. Photophysical properties, X-ray molecular structure, antimicrobial activity, and molecular docking analysis</a>"</strong>, J. Chem. Sci. 2022, 133, 22.</p>
+	    </div>
+            <div class="publication" data-year="2022">
+            <p><strong>[47]</strong> <em>R. Kudaibergenova, O. Ualibek, E. Sugurbekov, G. Demeuova, C. Frochot, S. Acherar, G. Sugurbekova</em>, <strong>"<a href="https://doi.org/10.1007/s13762-021-03722-3" target="_blank">Reduced graphene oxide-based superhydrophobic magnetic nanomaterial as high selective and recyclable sorbent for oil/organic solvent wastewater treatment</a>"</strong>, Int. J. Environ. Sci. Technol. 2022, 19, 8491-8506.</p>        
+	    </div>
+	    </div>
+		 <div class="sub-sub-header"><strong><span style="color:red;">2021</span></strong></div>
+            <div class="sub-sub-content">                       
+            <div class="publication" data-year="2021">
+            <p><strong>[46]</strong> <em>A. Moussaron, V. Juan-Hureaux, C. Collet, J. Pierson, N. Thomas, L. Choulier, N. Veran, M. Doyen, P. Arnoux, F. Maskali, D. Dumas, S. Acherar, M. Barberi-Heyob, C. Frochot</em>, <strong>"<a href="https://www.mdpi.com/1420-3049/26/23/7273/pdf?version=1638421868" target="_blank">Preliminary study of new gallium-68 radiolabeled peptide targeting NRP-1 to detect brain metastases by Positron Emission Tomography</a>"</strong>, Molecules 2021, 26, 7273.</p>
+	    </div>
+            <div class="publication" data-year="2021">
+            <p><strong>[45]</strong> <em>C. Mchiri, B. Gassoumi, S. Acherar, M. El-Sharief, H. Nasri</em>, <strong>"<a href="https://doi.org/10.1016/j.inoche.2021.108924" target="_blank">Synthesis, X-ray molecular structure and QTAIM and NCI-RDG theoretic studies of a new Cadmium (II) (4’4 diaminodiphenylmethane) (meso-arylporphyrin) coordination compound</a>"</strong>, Inorg. Chem. Commun. 2021, 133, 108924.</p>
+	    </div>
+            <div class="publication" data-year="2021">
+            <p><strong>[44]</strong> <em>B. Dhaini, B. Kenzhebayeva, A. Ben-Mihoub, M. Gries, S. Acherar, F. Baros, N. Thomas, J. Daouk, H. Schohn, T. Hamieh, C. Frochot</em>, <strong>"<a href="https://www.degruyterbrill.com/document/doi/10.1515/nanoph-2021-0275/pdf?licenseType=open-access" target="_blank">Peptide-conjugated nanoparticles for targeted Photodynamic therapy</a>"</strong>, Nanophotonics 2021, 10, 3089-3134 (Invitation, No APC).</p> 
+	    </div>
+            <div class="publication" data-year="2021">
+            <p><strong>[43]</strong> <em>H.-N. Pham, A. Arrault, N. Vanthuyne, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1002/chir.23313" target="_blank">Multigram-scale HPLC enantioseparation as a rescue pathway for circumventing racemization problem during enantioselective synthesis of ethyl 3,4-dihydro-2H-1,4-benzoxazine-2-carboxylate</a>"</strong>, Chirality 2021, 33, 324-336.</p> 
+	    </div>
+            <div class="publication" data-year="2021">
+            <p><strong>[42]</strong> <em>A. Ben Mihoub, S. Acherar, C. Frochot, C. Malaplate, F. T. Yen, E. Arab-Tehrany</em>, <strong>"<a href="https://www.mdpi.com/1422-0067/22/6/3255/pdf?version=1616491789" target="_blank">Synthesis and in vitro evaluation of a new water soluble β-cyclodextrin@Curcumin conjugates as new candidates for reducing risk of neurodegenerative diseases</a>"</strong>, Int. J. Mol. Sci. 2021, 22, 3255 (Invitation, No APC).</p> 
+	    </div>
+            <div class="publication" data-year="2021">
+            <p><strong>[41]</strong> <em>M. El Founi, H. Laraoui, B. S. B. Canup, J. S. Ametepe, R. Vanderesse, S. Acherar, J. Babin, K. Ferji, I. Chevalot, J.-L. Six </em>, <strong>"<a href="https://doi.org/10.1021/acsabm.0c01644" target="_blank">Doxorubicin Intracellular Release via External UV Irradiation of dextran-g-poly(o-nitrobenzyl acrylate) Photosensitive Nanoparticles</a>"</strong>, ACS Appl. Bio Mater. 2021, 4, 2742-2751.</p> 
+	    </div>
+            <div class="publication" data-year="2021">
+            <p><strong>[40]</strong> <em>L. Larue, T. Moussounda Moussounda Koumba, N. Le Breton, B. Vileno, P. Arnoux, V. Jouan-Hureaux, C. Boura, G. Audran, R. Bikanga, S. Marque, S. Acherar, C. Frochot</em>, <strong>"<a href="https://doi.org/10.1021/acsabm.0c01227" target="_blank">The design of a targeting and oxygen-independent platform to improve Photodynamic Therapy: A proof of concept</a>"</strong>, ACS Appl. Bio Mater. 2021, 4, 1330-1339.</p> 
+	    </div>
+            <div class="publication" data-year="2021">
+            <p><strong>[39]</strong> <em>B. Myrzakhmetov, P. Arnoux, S Mordon, S. Acherar, I. Tsoy, C. Frochot</em>, <strong>"<a href="https://www.mdpi.com/1424-8247/14/2/138/pdf?version=1614260878" target="_blank">Photophysical Properties of Protoporphyrin IX, Pyropheophorbide-a and Photofrin® in Different Conditions</a>"</strong>, Pharmaceuticals 2021, 14, 138.</p> 
+	    </div>
+            <div class="publication" data-year="2021">
+            <p><strong>[38]</strong> <em>C. Mchiri, A. Ouakouak, S. Nasri, A. Jedidi, I. Turowska-Tyrk, S. Acherar, C. Frochot, T. Roisnel, H. Nasri</em>, <strong>"<a href="https://doi.org/10.1016/j.ica.2020.120046" target="_blank">DABCO cadmium(II) tetrakis(4-methoxyphenyl)porphyrin complex - Structure, photophysical properties, and absorption removal of methylene blue dye</a>"</strong>, Inorg. Chim. Acta, 2021 515, 120046.</p>                         
+	    </div>
+	    </div>
+		 <div class="sub-sub-header"><strong><span style="color:red;">2020</span></strong></div>
+            <div class="sub-sub-content">                        
+            <div class="publication" data-year="2020">
+            <p><strong>[37]</strong> <em>M. Gries, N. Thomas, J. Daouk, P. Rocchi, L. Choulier, J. Jubréaux, J. Pierson, A. Reinhard, V. Jouan-Hureaux, A. Chateau, S. Acherar, C. Frochot, F. Lux, O. Tillement, M. Barberi-Heyob</em>, <strong>"<a href="https://www.dovepress.com/article/download/59064" target="_blank">Multiscale selectivity and in vivo biodistribution of NRP-1-targeted theranostic AGuIX nanoparticles for PDT of glioblastoma</a>"</strong>, Int. J. Nanomedecine 2020, 15, 8739-8758.</p>
+	    </div>
+            <div class="publication" data-year="2020">
+            <p><strong>[36]</strong> <em>H.-N. Pham, A. Arrault, N. Vanthuyne, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1002/chir.23260" target="_blank">Enantiopure ethyl 2,3-dibromopropionate: Enantioselective synthesis vs. preparative HPLC enantioseparation of racemate on multigram scale</a>"</strong>, Chirality 2020, 32, 1045-1052.</p>
+	    </div>
+            <div class="publication" data-year="2020">
+            <p><strong>[35]</strong> <em>A. Moussaron, Z. Youssef, A. Ben Mihoub, R. Vanderesse, C. Frochot, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1016/B978-0-12-817840-9.00005-9" target="_blank">Chapter 5 - Dual imaging and photodynamic therapy anticancer theranostic nanoparticles</a>"</strong>, In S. Choi Editor (Ed.), Photonanotechnology for Therapeutics and Imaging 2020 (pp. 105-146). Elsevier (Invitation). <strong>Book Chapter</strong>.</p>
+	    </div>
+            <div class="publication" data-year="2020">
+            <p><strong>[34]</strong> <em>A. Ben Mihoub, Z. Youssef, L. Colombeau, V. Juan-Hureaux, P. Arnoux, C. Frochot, R. Vanderesse, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1016/j.msec.2019.110604" target="_blank">Inclusion complex vs. conjugation of hydrophobic photosensitizers with β-cyclodextrin: Improved disaggregation and photodynamic therapy efficacy against glioblastoma cells</a>"</strong>, Mater. Sci. Eng. C 2020, 109, 110604.</p>
+	    </div>
+	    </div>
+		 <div class="sub-sub-header"><strong><span style="color:red;">2019</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2019">
+            <p><strong>[33]</strong> <em>Z. Youssef, N. Yesmurzayeva, L. Larue, V. Juan-Hureaux, L. Colombeau, P. Arnoux, S. Acherar, R. Vanderesse, C. Frochot</em>, <strong>"<a href="https://www.mdpi.com/2077-0383/8/12/2205/pdf?version=1576661509" target="_blank">New targeted gold nanorods for the treatment of glioblastoma by photodynamic therapy</a>"</strong>, J. Clin. Med. 2019, 8, 2205 (Invitation, No APC)..</p>
+	    </div>
+            <div class="publication" data-year="2019"> 
+           <p><strong>[32]</strong> <em>L. Larue, B. Myrzakhmetov, A. Ben Mihoub, A. Moussaron, N. Thomas, P. Arnoux, F. Baros, R. Vanderesse, S. Acherar, C. Frochot</em>, <strong>"<a href="https://www.mdpi.com/1424-8247/12/4/163/pdf?version=1573871635" target="_blank">Fighting hypoxia to Improve PDT</a>"</strong>, Pharmaceuticals 2019, 12, 163 (Invitation, No APC).</p>
+	    </div>
+            <div class="publication" data-year="2019">
+            <p><strong>[31]</strong> <em>C. Mchiri, H. Nasri, C. Frochot, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1016/j.poly.2019.114107" target="_blank">Distorted five-coordinate square pyramidal geometry of a cadmium(II) complex containing a 2-methylimidazole ligand: Crystal structure and axial ligand effect on spectroscopic properties</a>"</strong>, Polyhedron 2019, 173, 114107.</p>
+	    </div>
+            <div class="publication" data-year="2019">
+            <p><strong>[30]</strong> <em>S. M. A. Soliman, M. El Founi, R. Vanderesse, S. Acherar, K. Ferji, J. Babin, J.-L. Six</em>, <strong>"<a href="https://doi.org/10.1016/j.colsurfb.2019.110393" target="_blank">Light-sensitive dextran-covered PNBA nanoparticles to continuously or discontinuously improve the drug release</a>"</strong>, Colloids Surf. B Biointerfaces 2019, 182, 110393.</p>
+	    </div>
+	    </div>
+		 <div class="sub-sub-header"><strong><span style="color:red;">2018</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2018">
+            <p><strong>[29]</strong> <em>A. Ben Mihoub, L. Larue, A. Moussaron, Z. Youssef, L. Colombeau, F. Baros, C. Frochot, R. Vanderesse, S. Acherar</em>, <strong>"<a href="https://www.mdpi.com/1420-3049/23/8/1936/pdf?version=1533219559" target="_blank">Use of Cyclodextrins in Anticancer Photodynamic Therapy Treatment</a>"</strong>, Molecules 2018, 23, 1936 (Invitation, No APC).</p>
+	    </div>
+            <div class="publication" data-year="2018">
+            <p><strong>[28]</strong> <em>E. Romero, R.-O. Moussodia, S. Acherar, B. Jamart-Grégoire</em>, <strong>"<a href="https://doi.org/10.1002/ejoc.201800755" target="_blank">Synthesis and conformational analysis of 1:1 [α/α-Nα-Bn-hydrazino] and 1:1 [α-Nα-Bn-hydrazino/α] trimers: determination of the Δδ value for the γ-turn structuration</a>"</strong>, Eur. J. Org. Chem. 2018, 4754-4761.</p>
+	    </div>
+            <div class="publication" data-year="2018">
+            <p><strong>[27]</strong> <em>L. Larue, A. Ben Mihoub, Z. Youssef, L. Colombeau, S. Acherar, J.-C. André, P. Arnoux, F. Baros, M. Vermandel, C. Frochot</em>, <strong>"<a href="https://doi.org/10.1039/c8pp00112j" target="_blank">Using X-rays in photodynamic therapy: an overview</a>"</strong>, Photochem. Photobiol. Sci. 2018, 17, 1617-1650 (Invitation).</p>
+	    </div>
+            <div class="publication" data-year="2018">
+            <p><strong>[26]</strong> <em>Z. Youssef, L. Colombeau, N. Yesmurzayeva, F. Baros, R. Vanderesse, T. Hamieh, J. Toufaily, C. Frochot, T. Roques Carmes, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1016/j.dyepig.2018.06.002" target="_blank">Dye-sensitized nanoparticles for heterogeneous photocatalysis: Cases studies with TiO2, ZnO, fullerene and graphene for water purification</a>"</strong>, Dyes Pigm. 2018, 159, 47-71.</p>
+	    </div>
+            <div class="publication" data-year="2018">
+            <p><strong>[25]</strong> <em>A. Ben Mihoub, B. Saidat, Y. Bal, C. Frochot, R. Vanderesse, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1007/s11706-018-0407-2" target="_blank">Development of new ionic gelation strategy: Towards the preparation of new monodisperse and stable hyaluronic acid/β-cyclodextrin-grafted chitosan nanoparticles as drug delivery carriers for doxorubicin</a>"</strong>, Front. Mater. Sci. 2018, 12, 83-94.</p>
+	    </div>
+            <div class="publication" data-year="2018">
+            <p><strong>[24]</strong> <em>M. El Founi, S. Mehawed Adbellatif Soliman, R. Vanderesse, S. Acherar, E. Guedon, I. Chevalot, J. Babin, J.-L. Six</em>, <strong>"<a href="https://doi.org/10.1016/j.jcis.2017.12.036" target="_blank">Light-sensitive dextran-covered PNBA nanoparticles as triggered drug delivery systems: Formulation, characteristics and cytotoxicity</a>"</strong>, J. Colloid Interface Sci. 2018, 514, 289-298.</p>
+	    </div>
+	    </div>
+		 <div class="sub-sub-header"><strong><span style="color:red;">2017</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2017">
+            <p><strong>[23]</strong> <em>Z. Youssef, R. Vanderesse, L. Colombeau, F. Baros, T. Roques Carmes,  C. Frochot, H. A. Wahab, J. Toufaily, T. Hamieh, S. Acherar, A. Mohd Gazzali</em>, <strong>"<a href="https://link.springer.com/content/pdf/10.1186/s12645-017-0032-2.pdf" target="_blank">The application of titanium dioxide, zinc oxide, fullerene, and graphene nanoparticles in photodynamic therapy</a>"</strong>, Cancer Nano. 2017, 8:6.</p>
+	    </div>
+            <div class="publication" data-year="2017">
+            <p><strong>[22]</strong> <em>R.-O. Moussodia, E. Romero, E. Wenger, B. Jamart-Grégoire, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1021/acs.joc.7b01004" target="_blank">Self-Organization Ability of Chiral Nα-Substituted, Nβ-Boc Protected α-Hydrazinoacetamides in the Crystal and Solution States</a>"</strong>, J. Org. Chem. 2017, 82, 9937-9945.</p>
+	    </div>
+            <div class="publication" data-year="2017">
+            <p><strong>[21]</strong> <em>M. Mehawed Abdellatif, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1016/j.tetlet.2017.02.026" target="_blank">Low-cost and multi-gram scale synthesis of chiral Nβ-Boc protected α-Nα-hydrazino diesters</a>"</strong>, Tetrahedron Lett. 2017, 58, 1216-1218.</p>
+	    </div>
+            <div class="publication" data-year="2017">
+            <p><strong>[20]</strong> <em>A. Mohd Gazzali, L. Colombeau, P. Arnoux, H. A. Wahab, C. Frochot, R. Vanderesse, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1016/j.tet.2016.12.037" target="_blank">Synthesis of mono-, di- and triporphyrin building blocks by click chemistry for photodynamic therapy application</a>"</strong>, Tetrahedron 2017, 73, 532-541.</p>
+	    </div>
+            <div class="publication" data-year="2017">
+            <p><strong>[19]</strong> <em>A. Stallievieri, L. Colombeau, G. Jetpisbayeva, A. Moussaron, B. Myrzakhmetov, P. Arnoux, S. Acherar, R. Vanderesse, C. Frochot</em>, <strong>"<a href="https://doi.org/10.1016/j.bmc.2016.10.004" target="_blank">Folic acid conjugates with photosensitizers for cancer targeting in photodynamic therapy: Synthesis and photophysical properties</a>"</strong>, Bioorg. Med. Chem. 2017, 25, 1-10.</p>
+	    </div>
+	    </div>
+		 <div class="sub-sub-header"><strong><span style="color:red;">2016</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2016">
+            <p><strong>[18]</strong> <em>E. Romero, R.-O. Moussodia, A. Kriznyk, . Wenger, S. Acherar, B. Jamart-Grégoire</em>, <strong>"<a href="https://doi.org/10.1021/acs.joc.6b01680" target="_blank">Spontaneous self-assembly of fully protected ester 1:1 [α/α-Nα-Bn-hydrazino] pseudodipeptides into a twisted parallel β-sheet in the crystal state</a>"</strong>, J. Org. Chem. 2016, 81, 9037-9045.</p>
+	    </div>
+            <div class="publication" data-year="2016">
+            <p><strong>[17]</strong> <em>R. Vanderesse, L. Colombeau, C. Frochot, S. Acherar</em>, <strong>"<a href="https://www.intechopen.com/chapters/52229#" target="_blank">Chapter 11 - Inactivation of malaria parasites in blood: PDT vs inhibition of hemozoin formation</a>"</strong>, In J. Rodriguez-Morales Editor (Ed.), Current Topics in Malaria 2016 (pp. 205-233). IntechOpen (Invitation). <strong>Book Chapter</strong>.</p>
+	    </div>
+            <div class="publication" data-year="2016">
+            <p><strong>[16]</strong> <em>X. Solimando, C. Lherbier, J. Babin, C. Arnal-Herault, S. Acherar, B. Jamart-Grégoire, D. Barth, D. Roizard, A. Jonquières</em>, <strong>"<a href="https://doi.org/10.1002/pi.5240" target="_blank">Pseudopeptide bioconjugate additives for CO2 separation membranes</a>"</strong>, Polym. Int. 2016, 65, 1464-1473..</p>
+	    </div>
+            <div class="publication" data-year="2016">
+            <p><strong>[15]</strong> <em>L. Colombeau, S. Acherar, F. Baros, P. Arnoux, A. Mohd Gazzali, K. Zaghdoudi, M. Toussaint, R. Vanderesse, C. Frochot</em>, <strong>"<a href="https://doi.org/10.1007/978-3-319-22942-3_4" target="_blank">Inorganic nanoparticles for photodynamic therapy</a>"</strong>, Top. Curr. Chem. 2016, 370, 113-134 (Invitation). <strong>Book Chapter</strong>.</p>
+	    </div>
+            <div class="publication" data-year="2016">
+            <p><strong>[14]</strong> <em>A. Mohd Gazzali, M. Lobry, L. Colombeau, S. Acherar, H. Azaïs, S. Mordon, P. Arnoux, F. Baros, R. Vanderesse, C. Frochot</em>, <strong>"<a href="https://doi.org/10.1016/j.ejps.2016.08.045" target="_blank">Stability of folic acid under several parameters</a>"</strong>, Eur. J. Pharm. Sci. 2016, 93, 419-430.</p>
+	    </div>
+	    </div>
+		 <div class="sub-sub-header"><strong><span style="color:red;">2015</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2015">
+            <p><strong>[13]</strong> <em>E. E. Kamarulzaman, A. Mohd Gazzali, S. Acherar, C. Frochot, M. Barberi-Heyob, C. Boura, P. Chaimbault, E. Sibille, H. A. Wahab, R. Vanderesse</em>, <strong>"<a href="https://www.mdpi.com/1422-0067/16/10/24059/pdf?version=1444646967" target="_blank">New peptide-conjugated chlorin-type photosensitizer targeting neuropilin-1 for anti-vascular targeted photodynamic therapy</a>"</strong>, nt. J. Mol. Sci. 2015, 16, 24059-24080 (Invitation, No APC).</p>
+	    </div>
+            <div class="publication" data-year="2015">
+            <p><strong>[12]</strong> <em>S. Acherar, L. Colombeau, C. Frochot, R. Vanderesse</em>, <strong>"<a href="https://lcpm.univ-lorraine.fr/content/10.2174/0929867322666150716115832" target="_blank">Synthesis of porphyrin, chlorin and phthalocyanine derivatives by azide-alkyne click chemistry</a>"</strong>, Curr. Med. Chem 2015, 22, 3217-3254.</p>
+	    </div>
+            <div class="publication" data-year="2015">
+            <p><strong>[11]</strong> <em>A. Stallievieri, F. Le Guern, R. Vanderesse, E. Meledje, G. Jori, C. Frochot, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1039/c5pp00139k" target="_blank">Synthesis and photophysical properties of the photoactivatable cationic porphyrin 5-(4-N-dodecylpyridyl)-10,15,20-tri(4-N-methylpyridyl)-21H,23H-porphyrin tetraiodide for anti-malaria PDT</a>"</strong>, Photochem. Photobiol. Sci. 2015, 14, 1290-1295.</p>
+	    </div>
+            <div class="publication" data-year="2015">
+            <p><strong>[10]</strong> <em>R.-O. Moussodia, S. Acherar, E. Romero, C. Didierjean, B. Jamart-Grégoire</em>, <strong>"<a href="https://doi.org/10.1021/jo502684g" target="_blank">Evidence of nanotubular self-organization in solution and solid states of heterochiral cyclo 1:1 [α/α-Nα-Bn-hydrazino]mers series</a>"</strong>, J. Org. Chem. 2015, 80, 3022-3029.</p>
+	    </div>
+	    </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2013</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2013">
+            <p><strong>[9]</strong> <em>S. Acherar, A. Salaün, P. Le Grel, B. L Grel, B. Jamart-Grégoire</em>, <strong>"<a href="https://doi.org/10.1002/ejoc.201300567" target="_blank">Conformational Behavior of 1:1 [α/α-Hydrazino]mer, 1:1 [α/Aza-β3-amino]mer and 1:1 [Aza-β3-amino/α]mer Series: Three Series of Foldamers</a>"</strong>, Eur. J. Org. Chem. 2013, 5603-5613.</p>
+	    </div>
+            <div class="publication" data-year="2013">
+            <p><strong>[8]</strong> <em>R. Turgis, I. Billault, S. Acherar, J. Augé, M.-C. Scherrmann</em>, <strong>"<a href="https://doi.org/10.1039/C3GC37097F" target="_blank">Total synthesis of high loading capacity PEG-based supports: evaluation and improvement of the process by use of ultrafiltration and PEG as a solvent</a>"</strong>, Green Chem. 2013, 15, 1016-1029.</p>
+	    </div>
+	    </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2012</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2012">
+            <p><strong>[7]</strong> <em>R.-O. Moussodia, S. Acherar, A. Bordessa, R. Vanderesse, B. Jamart-Grégoire</em>, <strong>"<a href="https://doi.org/10.1016/j.tet.2012.04.018" target="_blank">An expedient and short synthesis of chiral α-hydrazinoesters: synthesis and conformational analysis of 1:1 [α/α-Nα-hydrazino]mers</a>"</strong>, Tetrahedron 2012, 68, 4682-4692.</p>
+	    </div>
+	    </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2009</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2009">
+            <p><strong>[6]</strong> <em>S. Acherar, B. Jamart-Grégoire</em>, <strong>"<a href="https://doi.org/10.1016/j.tetlet.2009.08.095" target="_blank">Efficient synthesis of Nα-Me, Nβ-Boc-protected α-hydrazinoacids: access to 1:1:1 [Nα-Me α-hydrazino/α/Nα-Me α-hydrazino]trimers</a>"</strong>, Tetrahedron Lett. 2009, 50, 6377-6379.</p>
+	    </div>
+	    </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2007</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2007">
+            <p><strong>[5]</strong> <em>F.-X. Felpin, C. Lory, H. Sow, S. Acherar</em>, <strong>"<a href="https://doi.org/10.1016/j.tet.2007.01.062" target="_blank">Practical and efficient entry to isoflavones by Pd(0)/C-mediated Suzuki–Miyaura reaction. Total synthesis of geranylated isoflavones</a>"</strong>, Tetrahedron 2007, 63, 3010-3017.</p>
+	    </div>
+	    </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2004</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2004">
+            <p><strong>[4]</strong> <em>S. Acherar, G. Audran, F. Fotiadu, H. Monti</em>, <strong>"<a href="https://doi.org/10.1002/ejoc.200400395" target="_blank">Lipase-promoted access to phenolic herbertane-type sesquiterpenes: (+)-1,14-herbertenediol, (−)-α-herbertenol, (−)-herbertenediol and their enantiomers</a>"</strong>, Eur. J. Org. Chem. 2004, 5092-5099.</p>
+	    </div>
+            <div class="publication" data-year="2004">
+            <p><strong>[3]</strong> <em>S. Acherar, G. Audran, F. Cecchin, H. Monti</em>, <strong>"<a href="https://doi.org/10.1016/j.tet.2004.05.037" target="_blank">Enantioselective synthesis of natural (−)-tochuinyl acetate, (−)-dihydrotochuinyl acetate and (+)-β-cuparenone using both enantiomers of the same building block</a>"</strong>, Tetrahedron 2004, 60, 5907-5912.</p>
+	    </div>
+	    </div>
+		<div class="sub-sub-header"><strong><span style="color:red;">2003</span></strong></div>
+            <div class="sub-sub-content">
+            <div class="publication" data-year="2003">
+            <p><strong>[2]</strong> <em>S. Acherar, G. Audran, N. Vanthuyne, H. Monti</em>, <strong>"<a href="https://doi.org/10.1016/S0957-4166(03)00445-2" target="_blank">Use of lipase-catalyzed kinetic resolution for the enantioselective approach toward sesquiterpenes containing quaternary centers: the cuparane family</a>"</strong>, Tetrahedron: Asymmetry 2003, 14, 2413-2418.</p>
+	    </div>
+            <div class="publication" data-year="2003">
+            <p><strong>[1]</strong> <em>G. Audran, S. Acherar, H. Monti</em>, <strong>"<a href="https://doi.org/10.1002/1099-0690(200301)2003:1%3C92::AID-EJOC92%3E3.0.CO;2-V" target="_blank">Enantioselective synthesis of 3-methylcarbapentofuranose derivatives, based on a chemoenzymatic procedure</a>"</strong>, Eur. J. Org. Chem. 2003, 92-98.</p>
+	    </div>
+	    </div>
+	    </div>
+            </div>
+
+</div>
+
+
+<script>
+  // Ajoute dynamiquement le CSS au début du script
+  const style = document.createElement('style');
+  style.textContent = `
+    .sub-sub-header, .sub-sub-content {
+        display: none; 
+    }
+    .sub-sub-header.active, .sub-sub-content.active {
+        display: block;
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const accordion = document.querySelector(".accordion");
+    const items = document.querySelectorAll(".accordion-item");
+    const tocLinks = document.querySelectorAll(".toc a");
+
+function hideAll() {
+    items.forEach(item => {
+        item.classList.remove("active");
+
+        // 🔥 reset des sous-accordéons
+        item.querySelectorAll(".sub-content").forEach(sc => {
+            sc.style.display = "none";
+        });
+
+        // 🔥 reset des sous-sous-accordéons (années)
+        item.querySelectorAll(".sub-sub-content").forEach(ssc => {
+            ssc.style.display = "none";
+        });
+    });
+}
+
+
+    tocLinks.forEach(link => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const id = this.getAttribute("href").substring(1);
+            const target = document.getElementById(id);
+            if (!target) return;
+
+            accordion.classList.add("show");
+            hideAll();
+            target.classList.add("active");
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+/* ===== BOUTON FERMER ===== */
+document.querySelectorAll(".close-accordion").forEach(btn => {
+    btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        // fermer tous les accordéons
+        document.querySelectorAll(".accordion-item")
+            .forEach(item => item.classList.remove("active"));
+
+        // cacher toute la zone accordéons
+        document.querySelector(".accordion").classList.remove("show");
+
+        // retour visuel vers Contents
+        document.querySelector(".toc").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+});
+
+    });
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const accordion = document.querySelector(".accordion");
+    const items = document.querySelectorAll(".accordion-item");
+    const tocLinks = document.querySelectorAll(".toc a");
+
+    function hideAll() {
+        items.forEach(item => item.classList.remove("active"));
+    }
+
+    // CONTENU → ACCORDÉONS
+    tocLinks.forEach(link => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const id = this.getAttribute("href").substring(1);
+            const target = document.getElementById(id);
+            if (!target) return;
+
+            accordion.classList.add("show");
+            hideAll();
+            target.classList.add("active");
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+    });
+
+    // === BOUTONS FERMER ===
+    document.querySelectorAll(".close-accordion").forEach(btn => {
+        btn.addEventListener("click", function () {
+            hideAll();
+            accordion.classList.remove("show");
+
+            document.querySelector(".toc").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+    });
+
+});
+
+    /* Sous-accordéons */
+document.querySelectorAll(".sub-header").forEach(sub => {
+    sub.addEventListener("click", function (e) {
+        e.stopPropagation();
+
+        const content = this.nextElementSibling;
+        const parent = this.closest(".accordion-content");
+        const isOpen = content.style.display === "block";
+
+        // fermer tous les sous-accordéons du même parent
+        parent.querySelectorAll(".sub-content").forEach(sc => {
+            sc.style.display = "none";
+        });
+
+        // toggle : ouvrir seulement s'il était fermé
+        if (!isOpen) {
+            content.style.display = "block";
+        }
+    });
+});
+
+
+});
+</script>
+
+
+<script>
+function filterYear(year){
+    const pubs = document.querySelectorAll('.publication');
+    pubs.forEach(pub => {
+        if(year === 'all' || pub.dataset.year === year){
+            pub.style.display = 'block';
+        }else{
+            pub.style.display = 'none';
+        }
+    });
+}
+</script>
+<script>
+document.querySelectorAll('.sub-content').forEach(section => {
+  const buttons = section.querySelectorAll('.year-filter button');
+  if (!buttons.length) return;
+
+  const publications = section.querySelectorAll('.publication');
+  const yearBlocks = section.querySelectorAll('.sub-sub-content');
+  const yearHeaders = section.querySelectorAll('.sub-sub-header');
+
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const year = btn.dataset.year; 
+
+      // état actif des boutons
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // filtrage des publications
+      publications.forEach(pub => {
+        pub.style.display =
+          year === 'all' || pub.dataset.year === year
+            ? 'block'
+            : 'none';
+      });
+
+      // RESET total : cacher toutes les années
+      yearBlocks.forEach(block => block.style.display = 'none');
+      yearHeaders.forEach(header => header.style.display = 'none');
+
+      // Réafficher uniquement les années qui ont des publications visibles
+      yearBlocks.forEach(block => {
+        const hasVisible = [...block.querySelectorAll('.publication')]
+          .some(p => p.style.display !== 'none');
+
+        if (hasVisible) {
+          block.style.display = 'block';
+          block.previousElementSibling.style.display = 'block';
+        }
+      });
+    });
+  });
+});
+</script>
+<script>
+document.querySelectorAll('.year-filter button').forEach(button => {
+    button.addEventListener('click', () => {
+        const year = button.getAttribute('data-year');
+        const container = button.closest('.sub-content'); // sous-section spécifique
+
+        // Retirer la classe active de tous les boutons
+        container.querySelectorAll('.year-filter button').forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+
+        // Masquer tous les sub-sub-header et sub-sub-content
+        container.querySelectorAll('.sub-sub-header, .sub-sub-content').forEach(el => el.classList.remove('active'));
+
+        if(year === 'all') {
+            // Afficher tout si "All" est sélectionné
+            container.querySelectorAll('.sub-sub-header, .sub-sub-content').forEach(el => el.classList.add('active'));
+        } else {
+            // Afficher uniquement la bonne année
+            container.querySelectorAll('.sub-sub-header, .sub-sub-content').forEach(el => {
+                if(el.textContent.includes(year)) {
+                    el.classList.add('active');
+                }
+            });
+        }
+    });
+});
+</script>
+
+<script>
+function collapseAllSubSections(btn) {
+    // 1. On trouve la section où se trouve le bouton
+    const container = btn.closest('.sub-content'); 
+    
+    // 2. On ferme tous les sous-accordéons de cette section
+    container.querySelectorAll('.sub-sub-header, .sub-sub-content').forEach(el => {
+        el.classList.remove('active');
+    });
+    
+    // 3. On remet les boutons d'année à l'état initial (rien de sélectionné sauf "All" si vous voulez)
+    container.querySelectorAll('.year-filter button').forEach(b => b.classList.remove('active'));
+}
+</script>
+
+</body>
+</html>
